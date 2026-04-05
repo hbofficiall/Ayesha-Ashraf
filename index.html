@@ -350,7 +350,7 @@
         /* Experience Overview */
         .experience-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
             margin-top: 3rem;
         }
@@ -364,6 +364,7 @@
             border: 1px solid var(--border);
             position: relative;
             overflow: hidden;
+            min-width: 0;
         }
 
         .exp-card::before {
@@ -494,7 +495,7 @@
 
         .campaign-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
             margin-top: 2rem;
         }
@@ -588,7 +589,7 @@
         /* Events & Activations */
         .events-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 3rem;
             margin-top: 3rem;
         }
@@ -663,7 +664,7 @@
 
         .design-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
             margin-top: 3rem;
         }
@@ -892,9 +893,14 @@
 
         /* Responsive */
         @media (max-width: 968px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+
             .hero-container {
                 grid-template-columns: 1fr;
                 text-align: center;
+                padding: 3rem 1rem;
             }
 
             .hero-content h1 {
@@ -904,14 +910,22 @@
             .hero-description {
                 margin-left: auto;
                 margin-right: auto;
+                font-size: 1.05rem;
             }
 
             .hero-visual {
                 order: -1;
+                margin-top: 2rem;
             }
 
             .nav-links {
                 display: none;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .nav-links a {
+                padding: 0.75rem 0;
             }
 
             .mobile-menu-btn {
@@ -922,8 +936,13 @@
             .campaign-grid,
             .events-grid,
             .design-grid,
-            .creator-features {
+            .creator-features,
+            .tools {
                 grid-template-columns: 1fr;
+            }
+
+            .experience-grid .exp-card {
+                grid-column: auto !important;
             }
 
             .stats-row {
@@ -932,6 +951,80 @@
 
             .section-title {
                 font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+                max-width: 100%;
+            }
+
+            .hero-image-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-img.large,
+            .hero-img.small {
+                height: auto;
+            }
+
+            .hero-img img {
+                min-height: 240px;
+            }
+
+            .floating-card {
+                position: static;
+                margin: 1rem auto 0;
+                width: fit-content;
+            }
+
+            .campaign-grid,
+            .campaign-images,
+            .stats-row,
+            .roles,
+            .contact-info {
+                grid-template-columns: 1fr;
+                display: grid;
+            }
+
+            .campaign-images,
+            .tools {
+                gap: 1rem;
+            }
+
+            .campaign-images {
+                margin-top: 1.5rem;
+            }
+
+            .contact-statement {
+                font-size: 1.1rem;
+                margin-bottom: 2rem;
+            }
+
+            .contact-info {
+                gap: 1rem;
+            }
+
+            .contact-item {
+                justify-content: flex-start;
+            }
+
+            .contact-item a {
+                word-break: break-word;
+            }
+
+            .contact h2 {
+                font-size: 2.5rem;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
             }
         }
 
@@ -947,21 +1040,12 @@
             transform: translateY(0);
         }
 
-        /* Image Error Handling */
+        /* Image Styling */
         img {
-            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
-            min-height: 200px;
-            position: relative;
-        }
-
-        img::after {
-            content: 'Loading...';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: #999;
-            font-size: 0.9rem;
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
         }
     </style>
 </head>
@@ -1042,7 +1126,7 @@
         <div class="container">
             <div class="section-header fade-in">
                 <span class="section-tag">Strategic Social Media Management</span>
-                <h2 class="section-title">Vanity Wagon (2022 - Present)</h2>
+                <h2 class="section-title">Ayesha Ashraf (2022 - Present)</h2>
                 <p class="section-subtitle">End-to-end social media management including strategic planning, content creation, community building, and analytics.</p>
             </div>
 
@@ -1105,7 +1189,7 @@
             <div class="section-header fade-in">
                 <span class="section-tag" style="background: rgba(255,255,255,0.1); color: white;">Portfolio</span>
                 <h2 class="section-title">Scroll-Stopping Campaigns</h2>
-                <p class="section-subtitle">Strategic campaigns that sparked engagement and drove results for Vanity Wagon.</p>
+                <p class="section-subtitle">Strategic campaigns that sparked engagement and drove results for  Webix solutions.</p>
             </div>
 
             <!-- Campaign 1: Founder Conversations -->
@@ -1225,7 +1309,7 @@
             <div class="campaign-card fade-in">
                 <div class="campaign-header">
                     <div>
-                        <h3 class="campaign-title">Vanity Wagon Anniversary 2024</h3>
+                        <h3 class="campaign-title">Webix solutions Anniversary 2024</h3>
                         <p class="campaign-subtitle">"Vanity Turns 6!" - Week Long Engagement Series</p>
                     </div>
                     <span class="campaign-date">Milestone Campaign</span>
@@ -1235,7 +1319,7 @@
                     <div class="campaign-col">
                         <h4><i data-lucide="zap" style="width: 18px;"></i> The Idea</h4>
                         <p style="color: rgba(255,255,255,0.8); font-size: 0.95rem; margin-bottom: 1rem;">
-                            High energy campaign celebrating Vanity Wagon's 6-year milestone, featuring new launches, nostalgia, and community engagement while promoting the Big Bang Beauty Sale.
+                            High energy campaign celebrating Webix solutions's 6-year milestone, featuring new launches, nostalgia, and community engagement while promoting the Big Bang Beauty Sale.
                         </p>
                     </div>
                     
@@ -1258,7 +1342,7 @@
             <div class="campaign-card fade-in">
                 <div class="campaign-header">
                     <div>
-                        <h3 class="campaign-title">Vanity Wagon x Nakhrewali</h3>
+                        <h3 class="campaign-title">Webix solutions x Nakhrewali</h3>
                         <p class="campaign-subtitle">Custom Bridesmaid Boxes</p>
                     </div>
                     <span class="campaign-date">Collaboration</span>
@@ -1333,7 +1417,7 @@
                     </div>
                     <div class="event-content">
                         <h3>Retail Activations</h3>
-                        <p>Led on-ground brand representation for Vanity Wagon across retail giants like Lulu Hypermarket and Shoppers Stop in cities including Delhi, Pune, Lucknow, Chennai, and Indore.</p>
+                        <p>Led on-ground brand representation for Webix solutions across retail giants like Lulu Hypermarket and Shoppers Stop in cities including Delhi, Pune, Lucknow, Chennai, and Indore.</p>
                         <div class="event-tags">
                             <span class="tag">Event Coordination</span>
                             <span class="tag">Brand Representation</span>
